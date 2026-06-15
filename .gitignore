@@ -1,0 +1,18 @@
+# Maven
+target/
+
+# Banco H2 gerado em tempo de execucao
+data/
+*.db
+*.trace.db
+*.lock.db
+*.mv.db
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+bin/

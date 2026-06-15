@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>br.com.unicesumar</groupId>
+    <artifactId>irrigacao-jpa</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>Sistema de Balanco Hidrico e Irrigacao</name>
+    <description>
+        Implementacao em Java baseada no artigo "A UML-based structural study of
+        irrigation-scheduling and water-balance models" (Papajorgji et al., 2002).
+        Demonstra POO, Swing, JPA (Hibernate) e JDBC com persistencia em banco H2.
+    </description>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- JPA: implementacao Hibernate (ja traz a API jakarta.persistence) -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>6.4.4.Final</version>
+        </dependency>
+
+        <!-- Banco de dados embutido H2 (usado tanto pela JPA quanto pelo JDBC) -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>2.2.224</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>irrigacao-jpa</finalName>
+        <plugins>
+            <!-- Permite rodar pela linha de comando: mvn compile exec:java -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.1</version>
+                <configuration>
+                    <mainClass>br.com.unicesumar.irrigacao.Principal</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
